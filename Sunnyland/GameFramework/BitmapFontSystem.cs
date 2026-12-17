@@ -41,22 +41,23 @@ namespace Sunnyland.GameFramework
 			}
 		}
 
-		private Rectangle CharSource(char index, Point size)
+		private Rectangle CharSource(char index, Vector2 size)
 		{
-			Point point = Utils.IntToPoint(index, size.X);
+			Point point = Utils.IntToPoint(index, (int)size.X);
 
-			return new Rectangle(point.X, point.Y, size.X, size.Y);
+			return new Rectangle(point.X, point.Y, (int)size.X, (int)size.Y);
 		}
 
 		public void Draw(SpriteBatch spriteBatch)
 		{
-			foreach (var font in fonts.Values)
+			for (int i = 0; i < fonts.Count; i++)
 			{
-				for (int i = 0; i < font.Text.Length; i++)
+				var font = fonts.Values.ElementAt(i);
+				for (int j = 0; j < font.Text.Length; j++)
 				{
-					Vector2 position = font.Position + new Vector2(font.Size.X * i, font.Size.Y);
+					Vector2 position = font.Position + new Vector2(font.Size.X * j, font.Size.Y);
 
-					spriteBatch.Draw(textureCache.GetData(font.TextureName), position, font.Color);
+					spriteBatch.Draw(textureCache.GetData(font.TextureName), position, CharSource(font.Text[j], font.Size), font.Color, 0f, Vector2.Zero, font.Size, SpriteEffects.None, 0.5f);
 
 				}
 			}
@@ -69,10 +70,10 @@ namespace Sunnyland.GameFramework
 		public string Text { get; set; }
 		public string TextureName { get; set; }
 		public Vector2 Position { get; set; }
-		public Point Size { get; set; } = new Point(8, 8);
+		public Vector2 Size { get; set; } = new Vector2(8, 8);
 		public Color Color { get; set; } = Color.White;
 
-		public Font(string textureName, string text, Vector2 position, Point size, Color color = default)
+		public Font(string textureName, string text, Vector2 position, Vector2 size, Color color = default)
 		{
 			Text = text;
 			TextureName = textureName;

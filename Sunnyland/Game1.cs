@@ -285,6 +285,7 @@ namespace Sunnyland
 
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
 
+
 			_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 			
 			_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
