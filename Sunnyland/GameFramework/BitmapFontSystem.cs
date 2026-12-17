@@ -71,6 +71,7 @@ namespace Sunnyland.GameFramework
 		public string TextureName { get; set; }
 		public Vector2 Position { get; set; }
 		public Vector2 Size { get; set; } = new Vector2(8, 8);
+
 		public Color Color { get; set; } = Color.White;
 
 		public Font(string textureName, string text, Vector2 position, Vector2 size, Color color = default)

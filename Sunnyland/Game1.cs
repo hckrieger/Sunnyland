@@ -32,6 +32,8 @@ namespace Sunnyland
 		private AnimationSystem animationSystem;
 		private CollisionSystem collisionSystem;
 
+		private BitmapFontSystem bitmapFontSystem;
+
 		private Dictionary<string, List<TileObject>> gameObjects = new Dictionary<string, List<TileObject>>();
 
 		AssetCache<Texture2D> assetCache;
@@ -96,7 +98,7 @@ namespace Sunnyland
 			// TODO: Add your initialization logic here
 			displayManager = new DisplayManager(_graphics)
 			{
-				IsFullScreen = true
+				IsFullScreen = false
 			};
 
 			SetWindowSize(384, 240, 3);
@@ -109,6 +111,7 @@ namespace Sunnyland
 			renderSystem = new RenderSystem(24, this);
 			inputManager = new InputManager(displayManager, InputManager.BindingType.Platformer);
 			collisionSystem = new CollisionSystem(renderSystem);
+			bitmapFontSystem = new BitmapFontSystem(Content, this);
 
 			Services.AddService(typeof(TilemapManager), tilemapManager);	
 			Services.AddService(typeof(RenderSystem), renderSystem);
@@ -218,9 +221,11 @@ namespace Sunnyland
 				}
 			}
 		
-			
-	
+			textureCache.Add("scoreFont", "fonts/all_8x8");
 
+			Font scoreFont = new Font("scoreFont", "Score: 0", new Vector2(10, 10), new Vector2(1, 1), Color.White);
+
+			bitmapFontSystem.AddFont("scoreFont", scoreFont);
 
 
 
@@ -285,12 +290,18 @@ namespace Sunnyland
 
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
 
-
+			//Rendering game objects
 			_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 			
 			_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
 			tilemapManager.Draw(_spriteBatch);
 			renderSystem.Draw(_spriteBatch, Content);
+
+			_spriteBatch.End();
+
+			//Rendering UI layer
+			_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+			bitmapFontSystem.Draw(_spriteBatch);
 			_spriteBatch.End();
 
 			_graphics.GraphicsDevice.SetRenderTarget(null);
