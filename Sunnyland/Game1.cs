@@ -38,6 +38,8 @@ namespace Sunnyland
 
 		AssetCache<Texture2D> assetCache;
 
+		string scoreText = "Score: ";
+
 		private int score = 0;
 
 		public int Score
@@ -223,7 +225,11 @@ namespace Sunnyland
 		
 			textureCache.Add("scoreFont", "fonts/all_8x8");
 
-			Font scoreFont = new Font("scoreFont", "Score: 0", new Vector2(10, 10), new Vector2(1, 1), Color.White);
+			
+
+			
+
+			Font scoreFont = new Font("scoreFont", "Score: 0", new Vector2(10, 10), Color.Black);
 
 			bitmapFontSystem.AddFont("scoreFont", scoreFont);
 
@@ -264,6 +270,8 @@ namespace Sunnyland
 
 			base.Update(gameTime);
 
+			var previousScore = Score;
+
 
 			collisionSystem.CheckOneToManyCollision("Player", "Gem", args =>
 			{
@@ -278,8 +286,10 @@ namespace Sunnyland
 				Score += 50;
 			});
 
-
-
+			if (Score != previousScore)
+			{
+				bitmapFontSystem.GetFont("scoreFont").Text = $"Score: {Score.ToString()}";
+			}
 		}
 
 		protected override void Draw(GameTime gameTime)
