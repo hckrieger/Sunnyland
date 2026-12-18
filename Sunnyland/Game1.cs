@@ -100,7 +100,7 @@ namespace Sunnyland
 			// TODO: Add your initialization logic here
 			displayManager = new DisplayManager(_graphics)
 			{
-				IsFullScreen = false
+				IsFullScreen = true
 			};
 
 			SetWindowSize(384, 240, 3);
@@ -223,15 +223,19 @@ namespace Sunnyland
 				}
 			}
 		
-			textureCache.Add("scoreFont", "fonts/all_8x8");
+			textureCache.Add("fontBasic", "fonts/all_8x8");
 
 			
 
 			
 
-			Font scoreFont = new Font("scoreFont", "Score: 0", new Vector2(10, 10), Color.Black);
+			Font scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.Black);
 
 			bitmapFontSystem.AddFont("scoreFont", scoreFont);
+
+			Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.Black);
+
+			bitmapFontSystem.AddFont("levelFont", levelFont);
 
 
 
@@ -288,7 +292,7 @@ namespace Sunnyland
 
 			if (Score != previousScore)
 			{
-				bitmapFontSystem.GetFont("scoreFont").Text = $"Score: {Score.ToString()}";
+				bitmapFontSystem.GetFont("scoreFont").Text = $"Score:{Score.ToString()}";
 			}
 		}
 
