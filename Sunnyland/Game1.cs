@@ -36,9 +36,7 @@ namespace Sunnyland
 
 		private Dictionary<string, List<TileObject>> gameObjects = new Dictionary<string, List<TileObject>>();
 
-		AssetCache<Texture2D> assetCache;
-
-		string scoreText = "Score: ";
+		private CameraSystem cameraSystem;
 
 		private int score = 0;
 
@@ -100,10 +98,10 @@ namespace Sunnyland
 			// TODO: Add your initialization logic here
 			displayManager = new DisplayManager(_graphics)
 			{
-				IsFullScreen = false
+				IsFullScreen = true
 			};
 
-			SetWindowSize(384, 240, 3);
+			SetWindowSize(384, 240);
 			CurrentGameState = GameState.IsPlaying;
 
 			tilemapManager = new TilemapManager("Data/tilemaps/level.json", Content);
@@ -114,6 +112,8 @@ namespace Sunnyland
 			inputManager = new InputManager(displayManager, InputManager.BindingType.Platformer);
 			collisionSystem = new CollisionSystem(renderSystem);
 			bitmapFontSystem = new BitmapFontSystem(Content, this);
+
+			cameraSystem = new CameraSystem(new Rectangle(0, 0, 384, 240));
 
 			Services.AddService(typeof(TilemapManager), tilemapManager);	
 			Services.AddService(typeof(RenderSystem), renderSystem);
@@ -174,6 +174,7 @@ namespace Sunnyland
 					{
 						case "Player":
 							
+							
 							Rectangle BoundingBox = new Rectangle(11, 13, 12, 20);
 							collisionSystem.InitializeCollision("Player", id, BoundingBox);
 							playerController = new PlayerController(id, this);
@@ -229,11 +230,11 @@ namespace Sunnyland
 
 			
 
-			Font scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.Black);
+			Font scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.DarkGreen);
 
 			bitmapFontSystem.AddFont("scoreFont", scoreFont);
 
-			Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.Black);
+			Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.DarkGreen);
 
 			bitmapFontSystem.AddFont("levelFont", levelFont);
 
@@ -262,7 +263,7 @@ namespace Sunnyland
 			inputManager.Update();
 
 			playerController.Update(gameTime, inputManager, animationSystem, winRectangleTrigger);
-
+			cameraSystem.Location = new Vector2(playerController.Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
 
 
 			animationSystem.Update(gameTime);
@@ -294,6 +295,11 @@ namespace Sunnyland
 			{
 				bitmapFontSystem.GetFont("scoreFont").Text = $"Score:{Score.ToString()}";
 			}
+
+			var worldPosition = cameraSystem.ScreenToWorld(playerController.Position);
+			var screenPosition = cameraSystem.WorldToScreen(worldPosition);
+
+			Debug.WriteLine($"{ playerController.Position } - {screenPosition} - {worldPosition}");
 		}
 
 		protected override void Draw(GameTime gameTime)
@@ -305,7 +311,7 @@ namespace Sunnyland
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
 
 				//Rendering game objects
-				_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+				_spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraSystem.TransformMatrix);
 			
 					_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
 					tilemapManager.Draw(_spriteBatch);

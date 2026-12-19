@@ -32,7 +32,7 @@ namespace Sunnyland
 		private bool isDoubleJumping = false;
 		private bool hasDoubleJumped = true;
 		public Rectangle BoundingBoxForCollision => collisionSystem.GetBoundingBox(id);
-
+		public Vector2 Position => data.Position[id];
 
 		public void EndOfDoubleJump()
 		{

@@ -123,6 +123,8 @@ namespace Sunnyland.GameFramework
 				{
 					if (layer.Data[i] == 0)
 						continue;
+
+					
 					spriteBatch.Draw(GetTexture(layer.Data[i]), TilePosition(i, layer.Data[i]), GetSourceRectangle(layer.Data[i]), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, .5f);	
 				}
 				
@@ -144,6 +146,8 @@ namespace Sunnyland.GameFramework
 
 		public List<TileLayer> Layers { get; set; } = [];
 		public List<TileSet> TileSets { get; set; } = [];
+
+		public Rectangle WorldBounds => new Rectangle(0, 0, Width * TileWidth, Height * TileHeight);
 	}
 
 	public class TileLayer
