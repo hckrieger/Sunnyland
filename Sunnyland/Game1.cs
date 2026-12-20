@@ -273,21 +273,7 @@ namespace Sunnyland
 				
 			}
 
-			base.Update(gameTime);
-
-			var previousScore = Score;
-
-
-			collisionSystem.CheckOneToManyCollision("Player", "Gem", args =>
-			{
-				renderSystem.Data.IsActive[args.ManyId] = false;
-				Score += 100;
-			});
-
-	
-			collisionSystem.CheckOneToManyCollision("Player", "cherry", args =>
-			{
-				renderSystem.Data.IsActive[args.ManyId] = false;
+			base.Updae[args.ManyId] = false;
 				Score += 50;
 			});
 
