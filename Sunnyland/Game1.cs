@@ -230,11 +230,11 @@ namespace Sunnyland
 
 			
 
-			Font scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.DarkGreen);
+			Font scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.Black);
 
 			bitmapFontSystem.AddFont("scoreFont", scoreFont);
 
-			Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.DarkGreen);
+			Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.Black);
 
 			bitmapFontSystem.AddFont("levelFont", levelFont);
 
@@ -309,11 +309,15 @@ namespace Sunnyland
 			// TODO: Add your drawing code here
 
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
+			
+			//Rendering game objects
+				_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+					_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
+				_spriteBatch.End();
 
-				//Rendering game objects
 				_spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraSystem.TransformMatrix);
 			
-					_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
+					
 					tilemapManager.Draw(_spriteBatch);
 					renderSystem.Draw(_spriteBatch, Content);
 
