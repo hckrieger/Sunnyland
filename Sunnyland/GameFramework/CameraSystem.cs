@@ -7,7 +7,22 @@ namespace Sunnyland.GameFramework
 	public class CameraSystem
 	{
 		public float Zoom { get; set; } = 1f;
-		public Vector2 Location { get; set; }
+		private Rectangle worldBounds;
+		private Vector2 location;
+		public Vector2 Location
+		{
+			get
+			{
+				float x = MathHelper.Clamp(location.X, Bounds.Width / 2, worldBounds.Width - Bounds.Width / 2);
+				float y = MathHelper.Clamp(location.Y, Bounds.Height / 2, worldBounds.Height - Bounds.Height / 2);
+				Vector2 clampedLocation = new Vector2(x, y);
+				return clampedLocation;
+			}
+			set
+			{
+				location = value;
+			}
+		}
 		public float Rotation { get; set; } = 0f;
 
 		private Rectangle Bounds { get; set; }
@@ -24,9 +39,10 @@ namespace Sunnyland.GameFramework
 		}
 
 
-		public CameraSystem(Rectangle viewport)
+		public CameraSystem(Rectangle viewport, Rectangle worldBounds)
 		{
 			Bounds = viewport;
+			this.worldBounds = worldBounds;
 		}
 
 		public Vector2 ScreenToWorld(Vector2 screenPosition)

@@ -113,7 +113,7 @@ namespace Sunnyland
 			collisionSystem = new CollisionSystem(renderSystem);
 			bitmapFontSystem = new BitmapFontSystem(Content, this);
 
-			cameraSystem = new CameraSystem(new Rectangle(0, 0, 384, 240));
+			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds);
 
 			Services.AddService(typeof(TilemapManager), tilemapManager);	
 			Services.AddService(typeof(RenderSystem), renderSystem);
