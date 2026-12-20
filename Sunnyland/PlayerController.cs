@@ -165,7 +165,7 @@ namespace Sunnyland
 
 			camera.Location = new Vector2(Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
 
-			var smoothing = .0275f;
+			float smoothing;
 			var lookAheadFactor = 3 / 8f;
 
 			if (data.SpriteEffects[id] == SpriteEffects.FlipHorizontally)
@@ -173,9 +173,17 @@ namespace Sunnyland
 				lookAheadFactor = 1 - lookAheadFactor;
 			}
 
+			if (Math.Abs(lookAheadFactor - camera.LookAhead.X) < 0.0666f)
+			{
+				smoothing = .03f;
+			}
+			else
+			{
+				smoothing = 0.015f;
+				
+			}
 
 			camera.LookAhead = Vector2.Lerp(camera.LookAhead, new Vector2(MathF.Round(lookAheadFactor, 1), camera.LookAhead.Y), smoothing);
-
 
 			Debug.WriteLine(camera.LookAhead);
 
