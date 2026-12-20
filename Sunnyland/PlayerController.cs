@@ -34,6 +34,8 @@ namespace Sunnyland
 		public Rectangle BoundingBoxForCollision => collisionSystem.GetBoundingBox(id);
 		public Vector2 Position => data.Position[id];
 
+		private CameraSystem camera;
+
 		public void EndOfDoubleJump()
 		{
 			isDoubleJumping = false;
@@ -52,6 +54,7 @@ namespace Sunnyland
 			data = game.Services.GetService<RenderSystem>().Data;
 			tilemapManager = game.Services.GetService<TilemapManager>();
 			collisionSystem = game.Services.GetService<CollisionSystem>();
+			camera = game.Services.GetService<CameraSystem>();
 			tilemap = tilemapManager.TileMap;
 			
 		}
@@ -139,11 +142,11 @@ namespace Sunnyland
 			}
 
 
-			if (BoundingBoxForCollision.Intersects(winRectangleTrigger) && isGrounded)
-			{
-				anim.Play("playerWin");
-				Game1.CurrentGameState = Game1.GameState.Win;
-			}
+			//if (BoundingBoxForCollision.Intersects(winRectangleTrigger) && isGrounded)
+			//{
+			//	anim.Play("playerWin");
+			//	Game1.CurrentGameState = Game1.GameState.Win;
+			//}
 
 
 
@@ -160,7 +163,21 @@ namespace Sunnyland
 
 
 
-			
+			camera.Location = new Vector2(Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
+
+			var smoothing = .033333f;
+			var lookAheadFactor = 3 / 8f;
+
+			if (data.SpriteEffects[id] == SpriteEffects.FlipHorizontally)
+			{
+				lookAheadFactor = 1 - lookAheadFactor;
+			}
+
+
+			camera.LookAhead = Vector2.Lerp(camera.LookAhead, new Vector2(MathF.Round(lookAheadFactor, 3), camera.LookAhead.Y), smoothing);
+
+
+			Debug.WriteLine(camera.LookAhead);
 
 
 		}

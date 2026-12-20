@@ -7,42 +7,59 @@ namespace Sunnyland.GameFramework
 	public class CameraSystem
 	{
 		public float Zoom { get; set; } = 1f;
-		private Rectangle worldBounds;
+		public Rectangle WorldBounds { get; set; }
+
+		public Vector2 ClampedWorldPosition(Vector2 position)
+		{
+				float halfViewportWidth = ViewportBounds.Width / 2f;
+				float halfViewportHeight = ViewportBounds.Height / 2f;
+				float minX = WorldBounds.Left + halfViewportWidth;
+				float maxX = WorldBounds.Right - halfViewportWidth;
+				float minY = WorldBounds.Top + halfViewportHeight;
+				float maxY = WorldBounds.Bottom - halfViewportHeight;
+				float clampedX = MathHelper.Clamp(position.X, minX, maxX);
+				float clampedY = MathHelper.Clamp(position.Y, minY, maxY);
+				return new Vector2(clampedX, clampedY);
+			
+		}
+
 		private Vector2 location;
+
 		public Vector2 Location
 		{
 			get
 			{
-				float x = MathHelper.Clamp(location.X, Bounds.Width / 2, worldBounds.Width - Bounds.Width / 2);
-				float y = MathHelper.Clamp(location.Y, Bounds.Height / 2, worldBounds.Height - Bounds.Height / 2);
-				Vector2 clampedLocation = new Vector2(x, y);
-				return clampedLocation;
+				return location;
 			}
 			set
 			{
-				location = value;
+				Vector2 roundedLocation = new Vector2((float)Math.Round(value.X), (float)Math.Round(value.Y));
+				location = roundedLocation;
 			}
 		}
+
 		public float Rotation { get; set; } = 0f;
 
-		private Rectangle Bounds { get; set; }
+		public Rectangle ViewportBounds { get; set; }
 
+
+		public Vector2 LookAhead { get; set; } = new Vector2(.5f, .5f);
 		public Matrix TransformMatrix
 		{
 			get {
 				return
-					Matrix.CreateTranslation(new Vector3(-(int)Math.Round(Location.X), -(int)Math.Round(Location.Y), 0)) *
+					Matrix.CreateTranslation(new Vector3(-Location.X, -Location.Y, 0)) *
 					Matrix.CreateRotationZ(Rotation) *
 					Matrix.CreateScale(Zoom) *
-					Matrix.CreateTranslation(new Vector3(Bounds.Width * 0.5f, Bounds.Height * 0.5f, 0));
+					Matrix.CreateTranslation(new Vector3(ViewportBounds.Width * LookAhead.X, ViewportBounds.Height * LookAhead.Y, 0));
 			}
 		}
 
 
 		public CameraSystem(Rectangle viewport, Rectangle worldBounds)
 		{
-			Bounds = viewport;
-			this.worldBounds = worldBounds;
+			ViewportBounds = viewport;
+			WorldBounds = worldBounds;
 		}
 
 		public Vector2 ScreenToWorld(Vector2 screenPosition)
@@ -55,18 +72,15 @@ namespace Sunnyland.GameFramework
 			return Vector2.Transform(worldPosition, TransformMatrix);
 		}
 
-
-
-
 		public Rectangle VisibleArea
 		{
 			get
 			{
 				var inverseViewMatrix = Matrix.Invert(TransformMatrix);
 				var tl = Vector2.Transform(Vector2.Zero, inverseViewMatrix);
-				var tr = Vector2.Transform(new Vector2(Bounds.X, 0), inverseViewMatrix);
-				var bl = Vector2.Transform(new Vector2(0, Bounds.Y), inverseViewMatrix);
-				var br = Vector2.Transform(new Vector2(Bounds.Width, Bounds.Height), inverseViewMatrix);
+				var tr = Vector2.Transform(new Vector2(ViewportBounds.X, 0), inverseViewMatrix);
+				var bl = Vector2.Transform(new Vector2(0, ViewportBounds.Y), inverseViewMatrix);
+				var br = Vector2.Transform(new Vector2(ViewportBounds.Width, ViewportBounds.Height), inverseViewMatrix);
 				var min = new Vector2(
 					MathHelper.Min(tl.X, MathHelper.Min(tr.X, MathHelper.Min(bl.X, br.X))),
 					MathHelper.Min(tl.Y, MathHelper.Min(tr.Y, MathHelper.Min(bl.Y, br.Y))));
@@ -75,6 +89,13 @@ namespace Sunnyland.GameFramework
 					MathHelper.Max(tl.Y, MathHelper.Max(tr.Y, MathHelper.Max(bl.Y, br.Y))));
 				return new Rectangle((int)min.X, (int)min.Y, (int)(max.X - min.X), (int)(max.Y - min.Y));
 			}
+		}
+
+		public void Update(GameTime gameTime)
+		{
+			// Update logic for the camera system can be added here if needed
+
+
 		}
 	}
 }

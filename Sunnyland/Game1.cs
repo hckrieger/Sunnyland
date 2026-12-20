@@ -98,7 +98,7 @@ namespace Sunnyland
 			// TODO: Add your initialization logic here
 			displayManager = new DisplayManager(_graphics)
 			{
-				IsFullScreen = true
+				IsFullScreen = false
 			};
 
 			SetWindowSize(384, 240);
@@ -120,6 +120,8 @@ namespace Sunnyland
 			
 			Services.AddService(typeof(InputManager), inputManager);
 			Services.AddService(typeof(CollisionSystem), collisionSystem);
+			Services.AddService(typeof(CameraSystem), cameraSystem);
+
 
 			animationSystem = new AnimationSystem(this);
 
@@ -263,7 +265,7 @@ namespace Sunnyland
 			inputManager.Update();
 
 			playerController.Update(gameTime, inputManager, animationSystem, winRectangleTrigger);
-			cameraSystem.Location = new Vector2(playerController.Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
+			
 
 
 			animationSystem.Update(gameTime);
@@ -299,7 +301,6 @@ namespace Sunnyland
 			var worldPosition = cameraSystem.ScreenToWorld(playerController.Position);
 			var screenPosition = cameraSystem.WorldToScreen(worldPosition);
 
-			Debug.WriteLine($"{ playerController.Position } - {screenPosition} - {worldPosition}");
 		}
 
 		protected override void Draw(GameTime gameTime)
@@ -308,28 +309,23 @@ namespace Sunnyland
 
 			// TODO: Add your drawing code here
 
+			//Draw layers to the render target	
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
-			
-			//Rendering game objects
+				//Background layer
 				_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
 					_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
 				_spriteBatch.End();
 
+				//Gameplayer layer
 				_spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraSystem.TransformMatrix);
-			
-					
 					tilemapManager.Draw(_spriteBatch);
 					renderSystem.Draw(_spriteBatch, Content);
-
 				_spriteBatch.End();
 
 				//Rendering UI layer
 				_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-
 					bitmapFontSystem.Draw(_spriteBatch);
-
 				_spriteBatch.End();
-
 			_graphics.GraphicsDevice.SetRenderTarget(null);
 
 
