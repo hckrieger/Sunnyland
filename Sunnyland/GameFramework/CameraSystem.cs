@@ -29,7 +29,12 @@ namespace Sunnyland.GameFramework
 			Bounds = viewport;
 		}
 
-		public Vector2 ScrToScreen(Vector2 worldPosition)
+		public Vector2 ScreenToWorld(Vector2 screenPosition)
+		{
+			return Vector2.Transform(screenPosition, Matrix.Invert(TransformMatrix));
+		}
+
+		public Vector2 WorldToScreen(Vector2 worldPosition)
 		{
 			return Vector2.Transform(worldPosition, TransformMatrix);
 		}
