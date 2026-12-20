@@ -11,12 +11,12 @@ namespace Sunnyland.GameFramework
 
 		public Vector2 ClampedWorldPosition(Vector2 position)
 		{
-				float halfViewportWidth = ViewportBounds.Width / 2f;
-				float halfViewportHeight = ViewportBounds.Height / 2f;
-				float minX = WorldBounds.Left + halfViewportWidth;
-				float maxX = WorldBounds.Right - halfViewportWidth;
-				float minY = WorldBounds.Top + halfViewportHeight;
-				float maxY = WorldBounds.Bottom - halfViewportHeight;
+				float clampedBufferWidth = ViewportBounds.Width * LookAhead.X;
+				float clampedBufferHeight = ViewportBounds.Height * LookAhead.Y;
+				float minX = WorldBounds.Left + clampedBufferWidth;
+				float maxX = WorldBounds.Right - (1 - LookAhead.X) * ViewportBounds.Width;
+				float minY = WorldBounds.Top + clampedBufferHeight;
+				float maxY = WorldBounds.Bottom - (1 - LookAhead.Y) * ViewportBounds.Height;
 				float clampedX = MathHelper.Clamp(position.X, minX, maxX);
 				float clampedY = MathHelper.Clamp(position.Y, minY, maxY);
 				return new Vector2(clampedX, clampedY);
@@ -29,7 +29,7 @@ namespace Sunnyland.GameFramework
 		{
 			get
 			{
-				return location;
+				return ClampedWorldPosition(location);
 			}
 			set
 			{
