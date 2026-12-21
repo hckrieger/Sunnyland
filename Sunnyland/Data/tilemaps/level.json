@@ -37,7 +37,6 @@
                  "height":112,
                  "id":39,
                  "name":"End Area",
-                 "opacity":1,
                  "rotation":0,
                  "type":"",
                  "visible":true,
@@ -62,11 +61,11 @@
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 27, 27, 27, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 29, 29, 29, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 0, 0, 27, 27, 181, 181, 181, 181, 181, 29, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 29, 79, 79, 79, 79, 79, 31, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 0, 0, 27, 27, 27, 27, 27, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 29, 29, 29, 29, 29, 29, 29, 29, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 0, 0, 0, 27, 27, 181, 181, 181, 181, 181, 29, 27, 0, 0, 0, 0, 0, 0, 0, 0, 29, 27, 29, 79, 79, 79, 79, 79, 31, 31, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             27, 29, 29, 29, 29, 29, 29, 181, 181, 181, 181, 181, 181, 181, 181, 181, 29, 29, 0, 0, 0, 0, 0, 0, 29, 79, 79, 79, 79, 79, 79, 79, 79, 79, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 29, 31,
-            77, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 0, 0, 0, 0, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 81,
-            127, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 29, 29, 29, 29, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 131],
+            77, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 29, 29, 29, 29, 29, 29, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 79, 81,
+            127, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 129, 131],
          "height":15,
          "id":1,
          "name":"Ground",
@@ -86,7 +85,6 @@
                  "height":0,
                  "id":43,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -125,7 +123,6 @@
                  "height":0,
                  "id":45,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -154,7 +151,6 @@
                  "height":0,
                  "id":47,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -193,7 +189,6 @@
                  "height":0,
                  "id":48,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -232,7 +227,6 @@
                  "height":0,
                  "id":49,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -271,7 +265,6 @@
                  "height":0,
                  "id":50,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -300,7 +293,6 @@
                  "height":0,
                  "id":51,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -339,7 +331,6 @@
                  "height":0,
                  "id":52,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -368,7 +359,6 @@
                  "height":0,
                  "id":53,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -397,7 +387,6 @@
                  "height":0,
                  "id":54,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -426,7 +415,6 @@
                  "height":0,
                  "id":55,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -455,7 +443,6 @@
                  "height":0,
                  "id":56,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -484,7 +471,6 @@
                  "height":0,
                  "id":57,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -517,13 +503,12 @@
                  "visible":true,
                  "width":0,
                  "x":400,
-                 "y":160
+                 "y":144
                 }, 
                 {
                  "height":0,
                  "id":58,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -562,7 +547,6 @@
                  "height":0,
                  "id":59,
                  "name":"Cherry",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -594,14 +578,13 @@
                  "type":"",
                  "visible":true,
                  "width":0,
-                 "x":320,
+                 "x":304,
                  "y":176
                 }, 
                 {
                  "height":0,
                  "id":60,
                  "name":"Gem",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -625,6 +608,62 @@
                  "width":0,
                  "x":608,
                  "y":176
+                }, 
+                {
+                 "height":0,
+                 "id":61,
+                 "name":"Gem",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"cell height",
+                         "type":"int",
+                         "value":13
+                        }, 
+                        {
+                         "name":"cell width",
+                         "type":"int",
+                         "value":15
+                        }, 
+                        {
+                         "name":"texture path",
+                         "type":"string",
+                         "value":"items\/gem"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":336,
+                 "y":176
+                }, 
+                {
+                 "height":0,
+                 "id":62,
+                 "name":"Gem",
+                 "point":true,
+                 "properties":[
+                        {
+                         "name":"cell height",
+                         "type":"int",
+                         "value":13
+                        }, 
+                        {
+                         "name":"cell width",
+                         "type":"int",
+                         "value":15
+                        }, 
+                        {
+                         "name":"texture path",
+                         "type":"string",
+                         "value":"items\/gem"
+                        }],
+                 "rotation":0,
+                 "type":"",
+                 "visible":true,
+                 "width":0,
+                 "x":368,
+                 "y":176
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -641,7 +680,6 @@
                  "height":0,
                  "id":1,
                  "name":"Player",
-                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -683,10 +721,10 @@
          "y":0
         }],
  "nextlayerid":8,
- "nextobjectid":61,
+ "nextobjectid":63,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.12.2",
+ "tiledversion":"1.11.2",
  "tileheight":16,
  "tilesets":[
         {
