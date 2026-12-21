@@ -245,11 +245,12 @@ namespace Sunnyland
 							isGrounded = true;
 							velocity.Y = 0;
 							data.Position[id].Y = tileBounds.Top;
-						} else if (velocity.Y <= 0 && bbox.Center.Y > tileBounds.Bottom)
-						{
-							data.Position[id].Y = previousPosition.Y;
-							velocity.Y = 0;
-						}
+						} 
+						//else if (velocity.Y <= 0 && bbox.Center.Y > tileBounds.Bottom)
+						//{
+						//	data.Position[id].Y = previousPosition.Y;
+						//	velocity.Y = 0;
+						//}
 					}
 
 
