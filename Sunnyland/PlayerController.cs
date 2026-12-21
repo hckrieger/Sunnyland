@@ -175,11 +175,11 @@ namespace Sunnyland
 
 			if (Math.Abs(lookAheadFactor - camera.LookAhead.X) < 0.0666f)
 			{
-				smoothing = .03f;
+				smoothing = .05f;
 			}
 			else
 			{
-				smoothing = 0.015f;
+				smoothing = 0.025f;
 				
 			}
 
