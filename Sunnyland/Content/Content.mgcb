@@ -35,7 +35,7 @@
 /processorParam:ResizeToPowerOfTwo=False
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
-/build:environment/background/back.png
+/build:environment/background/back.png;environment/background/back
 
 #begin environment/background/props.png
 /importer:TextureImporter

@@ -218,7 +218,7 @@ namespace Sunnyland
 			collisionSystem = new CollisionSystem(renderSystem);
 			bitmapFontSystem = new BitmapFontSystem(Content, this);
 
-			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds);
+			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds, new Vector2(0, 20));
 
 			Services.AddService(typeof(TilemapManager), tilemapManager);	
 			Services.AddService(typeof(RenderSystem), renderSystem);
@@ -324,7 +324,7 @@ namespace Sunnyland
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
 				//Background layer
 				_spriteBatch.Begin(blendState: BlendState.AlphaBlend);
-					_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
+					_spriteBatch.Draw(texture, new Rectangle(0, 0, 384, 180), Color.White);
 				_spriteBatch.End();
 
 				//Gameplayer layer 

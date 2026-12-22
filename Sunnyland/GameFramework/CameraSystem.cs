@@ -25,11 +25,13 @@ namespace Sunnyland.GameFramework
 
 		private Vector2 location;
 
+		public Vector2 cameraOffset = new Vector2(0, 0);
+
 		public Vector2 Location
 		{
 			get
 			{
-				return ClampedWorldPosition(Vector2.Round(location));
+				return ClampedWorldPosition(location).RoundVector2();
 			}
 			set
 			{
@@ -50,15 +52,16 @@ namespace Sunnyland.GameFramework
 					Matrix.CreateTranslation(new Vector3(-Location.X, -Location.Y, 0)) *
 					Matrix.CreateRotationZ(Rotation) *
 					Matrix.CreateScale(Zoom) *
-					Matrix.CreateTranslation(new Vector3(ViewportBounds.Width * LookAhead.X, ViewportBounds.Height * LookAhead.Y, 0));
+					Matrix.CreateTranslation(new Vector3((ViewportBounds.Width + cameraOffset.X) * LookAhead.X, (ViewportBounds.Height + cameraOffset.Y) * LookAhead.Y, 0));
 			}
 		}
 
 
-		public CameraSystem(Rectangle viewport, Rectangle worldBounds)
+		public CameraSystem(Rectangle viewport, Rectangle worldBounds, Vector2 cameraOffset = default)
 		{
 			ViewportBounds = viewport;
 			WorldBounds = worldBounds;
+			this.cameraOffset = cameraOffset;
 		}
 
 		public Vector2 ScreenToWorld(Vector2 screenPosition)

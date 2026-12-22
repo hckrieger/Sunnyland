@@ -166,24 +166,17 @@ namespace Sunnyland
 			camera.Location = new Vector2(Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
 
 			float smoothing;
-			var lookAheadFactor = .3f;
+			var lookAheadFactor = .275f;
+			smoothing = 0.0175f;
 
 			if (data.SpriteEffects[id] == SpriteEffects.FlipHorizontally)
 			{
 				lookAheadFactor = 1 - lookAheadFactor;
 			}
 
-			if (Math.Abs(lookAheadFactor - camera.LookAhead.X) < 0.0666f)
-			{
-				smoothing = .05f;
-			}
-			else
-			{
-				smoothing = 0.025f;
-				
-			}
+			
 
-			Vector2 lerpedPosition = Vector2.Lerp(camera.LookAhead, new Vector2(MathF.Round(lookAheadFactor, 1), camera.LookAhead.Y), smoothing); 
+			Vector2 lerpedPosition = Vector2.Lerp(camera.LookAhead, new Vector2(lookAheadFactor, camera.LookAhead.Y), smoothing); 
 
 			camera.LookAhead = lerpedPosition.RoundVector2(3);
 
