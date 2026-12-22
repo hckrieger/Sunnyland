@@ -46,7 +46,6 @@ namespace Sunnyland
 			set
 			{
 				score = value;
-				Debug.WriteLine($"Score: {score}");
 			}
 		}
 
@@ -79,7 +78,7 @@ namespace Sunnyland
 			
 		}
 
-		private void SetWindowSize(int width, int height, int scale = 3)
+		private void SetWindowSize(int width, int height, int scale=1)
 		{
 			
 
@@ -92,60 +91,31 @@ namespace Sunnyland
 		}
 
 
-
-		protected override void Initialize()
+		private void ResetGameObjectsFromTilemap()
 		{
-			// TODO: Add your initialization logic here
-			displayManager = new DisplayManager(_graphics)
-			{
-				IsFullScreen = true
-			};
-
-			SetWindowSize(384, 240);
-			CurrentGameState = GameState.IsPlaying;
-
-			tilemapManager = new TilemapManager("Data/tilemaps/level.json", Content);
-			textureCache = new AssetCache<Texture2D>(Content.Load<Texture2D>);
-			Services.AddService(typeof(AssetCache<Texture2D>), textureCache);
-
-			renderSystem = new RenderSystem(24, this);
-			inputManager = new InputManager(displayManager, InputManager.BindingType.Platformer);
-			collisionSystem = new CollisionSystem(renderSystem);
-			bitmapFontSystem = new BitmapFontSystem(Content, this);
-
-			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds);
-
-			Services.AddService(typeof(TilemapManager), tilemapManager);	
-			Services.AddService(typeof(RenderSystem), renderSystem);
-			
-			Services.AddService(typeof(InputManager), inputManager);
-			Services.AddService(typeof(CollisionSystem), collisionSystem);
-			Services.AddService(typeof(CameraSystem), cameraSystem);
-
-
-			animationSystem = new AnimationSystem(this);
-
+			gameObjects.Clear();
+			renderSystem.Index = 0;
+			cameraSystem.Location = Vector2.Zero;
 			foreach (var layer in tilemapManager.TileMap.Layers)
 			{
 				if (layer.Type != "objectgroup" || !layer.Visible)
 					continue;
-
 				if (!gameObjects.ContainsKey(layer.Name))
 				{
 					gameObjects.Add(layer.Name, new List<TileObject>());
-
 					foreach (var obj in layer.Objects)
 						gameObjects[layer.Name].Add(obj);
-					
-						
+
+
 				}
 			}
 
+			int l = 0;
 			foreach (KeyValuePair<string, List<TileObject>> kvp in gameObjects)
 			{
 				foreach (var obj in kvp.Value)
 				{
-					
+
 					string texturePath = Utils.GetValue<string>(obj.Properties, "texture path");
 					int xOrigin = Utils.GetValue<int>(obj.Properties, "x origin");
 					int yOrigin = Utils.GetValue<int>(obj.Properties, "y origin");
@@ -167,16 +137,17 @@ namespace Sunnyland
 							Origin = new Vector2(xOrigin, yOrigin),
 							SourceRectangle = Utils.GetRectangleSource(sourceIndex, textureCache.GetData(obj.Name).Bounds.Width, cellSize)
 						};
+
+						Debug.WriteLine(++l);
 					}
 
 
 					var id = (instanceData.TextureName != null) ? renderSystem.AddRenderableObjectData(instanceData) : -1;
-
 					switch (obj.Name)
 					{
 						case "Player":
-							
-							
+
+
 							Rectangle BoundingBox = new Rectangle(11, 13, 12, 20);
 							collisionSystem.InitializeCollision("Player", id, BoundingBox);
 							playerController = new PlayerController(id, this);
@@ -195,13 +166,13 @@ namespace Sunnyland
 								EndOfAnimationAction = () => playerController.EndOfDoubleJump()
 							};
 
-							
+
 
 							animationSystem.InitializeAnimation("playerDoubleJump", doubleJumpAnimation);
 
 							Animation winAnimation = new Animation(obj.Name, cellSize, 1f, [66], id);
 							animationSystem.InitializeAnimation("playerWin", winAnimation);
-							
+
 							break;
 						case "Gem":
 							Animation gemAnimation = new Animation(obj.Name, cellSize, .18f, [0, 1, 2, 3], id, true);
@@ -225,7 +196,44 @@ namespace Sunnyland
 
 				}
 			}
-		
+		}
+
+		protected override void Initialize()
+		{
+			// TODO: Add your initialization logic here
+			displayManager = new DisplayManager(_graphics)
+			{
+				IsFullScreen = true
+			};
+
+			SetWindowSize(288, 180, 4);
+			CurrentGameState = GameState.IsPlaying;
+
+			tilemapManager = new TilemapManager("Data/tilemaps/level.json", Content);
+			textureCache = new AssetCache<Texture2D>(Content.Load<Texture2D>);
+			Services.AddService(typeof(AssetCache<Texture2D>), textureCache);
+
+			renderSystem = new RenderSystem(36, this);
+			inputManager = new InputManager(displayManager, InputManager.BindingType.Platformer);
+			collisionSystem = new CollisionSystem(renderSystem);
+			bitmapFontSystem = new BitmapFontSystem(Content, this);
+
+			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds);
+
+			Services.AddService(typeof(TilemapManager), tilemapManager);	
+			Services.AddService(typeof(RenderSystem), renderSystem);
+			
+			Services.AddService(typeof(InputManager), inputManager);
+			Services.AddService(typeof(CollisionSystem), collisionSystem);
+			Services.AddService(typeof(CameraSystem), cameraSystem);
+
+
+			animationSystem = new AnimationSystem(this);
+
+
+			ResetGameObjectsFromTilemap();
+
+
 			textureCache.Add("fontBasic", "fonts/all_8x8");
 
 			
@@ -236,9 +244,9 @@ namespace Sunnyland
 
 			bitmapFontSystem.AddFont("scoreFont", scoreFont);
 
-			Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.Black);
+			//Font levelFont = new Font("fontBasic", "Level:1", new Vector2(10, 20), Color.Black);
 
-			bitmapFontSystem.AddFont("levelFont", levelFont);
+			//bitmapFontSystem.AddFont("levelFont", levelFont);
 
 
 
@@ -270,9 +278,12 @@ namespace Sunnyland
 
 			animationSystem.Update(gameTime);
 
-			if (CurrentGameState != GameState.IsPlaying && inputManager.IsKeyPressed(Keys.Enter))
+			if (CurrentGameState == GameState.Win && inputManager.Binding[InputAction.Attack].Invoke())
 			{
+				ResetGameObjectsFromTilemap();
 				
+				Score = 0;
+				CurrentGameState = GameState.IsPlaying;
 			}
 
 			base.Update(gameTime);
@@ -312,11 +323,12 @@ namespace Sunnyland
 			//Draw layers to the render target	
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
 				//Background layer
-				_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+				_spriteBatch.Begin(blendState: BlendState.AlphaBlend);
 					_spriteBatch.Draw(texture, Vector2.Zero, Color.White);
 				_spriteBatch.End();
 
-				//Gameplayer layer
+				//Gameplayer layer 
+		
 				_spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraSystem.TransformMatrix);
 					tilemapManager.Draw(_spriteBatch);
 					renderSystem.Draw(_spriteBatch, Content);

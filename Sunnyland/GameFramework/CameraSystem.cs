@@ -29,12 +29,11 @@ namespace Sunnyland.GameFramework
 		{
 			get
 			{
-				return ClampedWorldPosition(location);
+				return ClampedWorldPosition(Vector2.Round(location));
 			}
 			set
 			{
-				Vector2 roundedLocation = new Vector2((float)Math.Round(value.X), (float)Math.Round(value.Y));
-				location = roundedLocation;
+				location = value.RoundVector2();
 			}
 		}
 

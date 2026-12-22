@@ -52,6 +52,11 @@ namespace Sunnyland.GameFramework
 			return new Rectangle(xmin, ymin, xmax - xmin, ymax - ymin);
 		}
 
+		public static Vector2 RoundVector2(this Vector2 vector, int decimalPlaces = 0)
+		{
+			return Vector2.Round(vector, decimalPlaces);
+		}
+
 		public static T GetValue<T>(this List<TileProperty> propList, string name)
 		{
 			var prop = propList.FirstOrDefault(m => m.Name == name);

@@ -142,11 +142,11 @@ namespace Sunnyland
 			}
 
 
-			//if (BoundingBoxForCollision.Intersects(winRectangleTrigger) && isGrounded)
-			//{
-			//	anim.Play("playerWin");
-			//	Game1.CurrentGameState = Game1.GameState.Win;
-			//}
+			if (BoundingBoxForCollision.Intersects(winRectangleTrigger) && isGrounded)
+			{
+				anim.Play("playerWin");
+				Game1.CurrentGameState = Game1.GameState.Win;
+			}
 
 
 
@@ -166,7 +166,7 @@ namespace Sunnyland
 			camera.Location = new Vector2(Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
 
 			float smoothing;
-			var lookAheadFactor = 3 / 8f;
+			var lookAheadFactor = .3f;
 
 			if (data.SpriteEffects[id] == SpriteEffects.FlipHorizontally)
 			{
@@ -183,9 +183,10 @@ namespace Sunnyland
 				
 			}
 
-			camera.LookAhead = Vector2.Lerp(camera.LookAhead, new Vector2(MathF.Round(lookAheadFactor, 1), camera.LookAhead.Y), smoothing);
+			Vector2 lerpedPosition = Vector2.Lerp(camera.LookAhead, new Vector2(MathF.Round(lookAheadFactor, 1), camera.LookAhead.Y), smoothing); 
 
-			Debug.WriteLine(camera.LookAhead);
+			camera.LookAhead = lerpedPosition.RoundVector2(3);
+
 
 
 		}

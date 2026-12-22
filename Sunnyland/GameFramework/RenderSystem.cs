@@ -14,9 +14,20 @@ namespace Sunnyland.GameFramework
 		private int capacity;
 		private RenderableData renderableData;
 		public RenderableData Data => renderableData;
-		private int index = 0;
 
 		AssetCache<Texture2D> textureCache;
+
+		private int index = 0;
+		public int Index
+		{
+			get => index;
+			set
+			{
+				if (value < 0 || value >= capacity)
+					throw new ArgumentOutOfRangeException(nameof(value), $"Index must be between 0 and {capacity - 1}.");
+				index = value;
+			}
+		}
 
 
 		public RenderSystem(int capacity, Game game)
@@ -31,8 +42,6 @@ namespace Sunnyland.GameFramework
 
 		public int AddRenderableObjectData(RenderableDataInstance renderableObject)
 		{
-			if (index < 0 || index >= capacity)
-				throw new ArgumentOutOfRangeException(nameof(index), $"Index must be between 0 and {capacity - 1}.");
 			
 			renderableData.Position[index] = renderableObject.Position;
 			renderableData.TextureName[index] = renderableObject.TextureName;
