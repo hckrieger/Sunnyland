@@ -300,17 +300,12 @@ namespace Sunnyland
 				Score += 100;
 			});
 
-	
+
 			collisionSystem.CheckOneToManyCollision("Player", "cherry", args =>
 			{
 				renderSystem.Data.IsActive[args.ManyId] = false;
 				Score += 50;
 			});
-
-		
-
-			var worldPosition = cameraSystem.ScreenToWorld(playerController.Position);
-			var screenPosition = cameraSystem.WorldToScreen(worldPosition);
 
 		}
 

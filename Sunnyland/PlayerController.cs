@@ -21,7 +21,7 @@ namespace Sunnyland
 		private float gravity = 700f;
 		private float maxFallSpeed = 300f;
 
-		private Vector2 velocity, startPosition;
+		private Vector2 velocity;
 		private float walkingSpeed = 65f;
 		private float jumpSpeed = 225f;
 
@@ -32,7 +32,7 @@ namespace Sunnyland
 		private bool isDoubleJumping = false;
 		private bool hasDoubleJumped = true;
 		public Rectangle BoundingBoxForCollision => collisionSystem.GetBoundingBox(id);
-		public Vector2 Position => data.Position[id];
+		
 
 		private CameraSystem camera;
 
@@ -163,7 +163,7 @@ namespace Sunnyland
 
 
 
-			camera.Location = new Vector2(Position.X, tilemapManager.TileMap.WorldBounds.Height / 2);
+			camera.Location = new Vector2(data.Position[id].X, tilemapManager.TileMap.WorldBounds.Height / 2);
 
 			float smoothing;
 			var lookAheadFactor = .275f;
