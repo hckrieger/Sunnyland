@@ -90,7 +90,7 @@ namespace Sunnyland.GameFramework
 			float x = (position.X - Viewport.X) / scale;
 			float y = (position.Y - Viewport.Y) / scale;
 
-			return new Vector2(MathF.Round(x), MathF.Round(y));
+			return new Vector2(x, y).RoundVector2();
 		}
 
 
