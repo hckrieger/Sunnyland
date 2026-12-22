@@ -324,7 +324,7 @@ namespace Sunnyland
 			_graphics.GraphicsDevice.SetRenderTarget(renderTarget);
 				//Background layer
 				_spriteBatch.Begin(blendState: BlendState.AlphaBlend);
-					_spriteBatch.Draw(texture, new Rectangle(0, 0, 384, 180), Color.White);
+					_spriteBatch.Draw(texture, new Rectangle(0, 0, 288, 180), Color.White);
 				_spriteBatch.End();
 
 				//Gameplayer layer 
