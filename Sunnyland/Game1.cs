@@ -46,6 +46,9 @@ namespace Sunnyland
 			set
 			{
 				score = value;
+
+				if (bitmapFontSystem != null && bitmapFontSystem.GetFont("scoreFont") != null)
+					bitmapFontSystem.GetFont("scoreFont").Text = $"Score:{score.ToString()}";
 			}
 		}
 
@@ -95,6 +98,7 @@ namespace Sunnyland
 		{
 			gameObjects.Clear();
 			renderSystem.Index = 0;
+			Score = 0;
 			cameraSystem.Location = Vector2.Zero;
 			foreach (var layer in tilemapManager.TileMap.Layers)
 			{
@@ -231,7 +235,7 @@ namespace Sunnyland
 			animationSystem = new AnimationSystem(this);
 
 
-			ResetGameObjectsFromTilemap();
+			
 
 
 			textureCache.Add("fontBasic", "fonts/all_8x8");
@@ -248,7 +252,7 @@ namespace Sunnyland
 
 			//bitmapFontSystem.AddFont("levelFont", levelFont);
 
-
+			ResetGameObjectsFromTilemap();
 
 			base.Initialize();
 		}
@@ -288,7 +292,6 @@ namespace Sunnyland
 
 			base.Update(gameTime);
 
-			var previousScore = Score;
 
 
 			collisionSystem.CheckOneToManyCollision("Player", "Gem", args =>
@@ -304,10 +307,7 @@ namespace Sunnyland
 				Score += 50;
 			});
 
-			if (Score != previousScore)
-			{
-				bitmapFontSystem.GetFont("scoreFont").Text = $"Score:{Score.ToString()}";
-			}
+		
 
 			var worldPosition = cameraSystem.ScreenToWorld(playerController.Position);
 			var screenPosition = cameraSystem.WorldToScreen(worldPosition);
