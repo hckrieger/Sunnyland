@@ -31,6 +31,8 @@ namespace Sunnyland.GameStates
 		private Texture2D backgroundTexture;
 		private Rectangle winRectangleTrigger;
 
+		Font scoreFont;
+
 		private int score = 0;
 
 		public int Score
@@ -40,8 +42,8 @@ namespace Sunnyland.GameStates
 			{
 				score = value;
 
-				if (bitmapFontSystem != null && bitmapFontSystem.GetFont("scoreFont") != null)
-					bitmapFontSystem.GetFont("scoreFont").Text = $"Score:{score.ToString()}";
+				if (scoreFont != null)
+					scoreFont.Text = $"Score:{score.ToString()}";
 			}
 		}
 
@@ -71,10 +73,8 @@ namespace Sunnyland.GameStates
 		{
 			
 
-			textureCache.Add("fontBasic", "fonts/all_8x8");
-			Font scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.Black);
-
-			bitmapFontSystem.AddFont("scoreFont", scoreFont);
+			
+			scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.Black);
 
 			
 			
@@ -133,7 +133,7 @@ namespace Sunnyland.GameStates
 
 			//Rendering UI layer
 			spriteBatch.Begin(samplerState: SamplerState.PointClamp);
-			bitmapFontSystem.Draw(spriteBatch);
+			bitmapFontSystem.DrawFont(spriteBatch, scoreFont);
 			spriteBatch.End();
 
 		}

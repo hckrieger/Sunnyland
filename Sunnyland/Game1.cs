@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Sunnyland.GameFramework;
+using Sunnyland.GameScreens;
 using Sunnyland.GameStates;
 using System;
 using System.Collections.Generic;
@@ -26,8 +27,7 @@ namespace Sunnyland
 		private GameScreenManager gameScreenManager = new GameScreenManager();
 
 		public const string PLAYING_SCREEN = "PlayingScreen";
-
-
+		public const string START_SCREEN = "StartScreen";
 
 		public enum GameState
 		{
@@ -61,8 +61,8 @@ namespace Sunnyland
 			renderSystem = new RenderSystem(36, textureCache, this);
 			inputManager = new InputManager(displayManager, BindingType.Platformer);
 			bitmapFontSystem = new BitmapFontSystem(Content, textureCache, this);
+			textureCache.Add("fontBasic", "fonts/all_8x8");
 
-		
 			Services.AddService(typeof(AssetCache<Texture2D>), textureCache);
 			Services.AddService(typeof(InputManager), inputManager);
 			Services.AddService(typeof(RenderSystem), renderSystem);
@@ -70,7 +70,7 @@ namespace Sunnyland
 			Services.AddService(typeof(DisplayManager), displayManager);
 			Services.AddService(typeof(GameScreenManager), gameScreenManager);
 
-
+			gameScreenManager.AddScreen(START_SCREEN, new StartScreen(this, Content));
 			gameScreenManager.AddScreen(PLAYING_SCREEN, new PlayingScreen(this, Content));
 			gameScreenManager.SwitchToScreen(PLAYING_SCREEN);
 

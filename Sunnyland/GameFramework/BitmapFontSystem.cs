@@ -20,27 +20,27 @@ namespace Sunnyland.GameFramework
 			this.textureCache = textureCache;
 		}
 
-		public void AddFont(string key, Font font)
-		{
-			if (!fonts.ContainsKey(key))
-			{
-				fonts.Add(key, font);
-			} else
-			{
-				throw new Exception($"{key} already exists");
-			}
-		}
+		//public void AddFont(string key, Font font)
+		//{
+		//	if (!fonts.ContainsKey(key))
+		//	{
+		//		fonts.Add(key, font);
+		//	} else
+		//	{
+		//		throw new Exception($"{key} already exists");
+		//	}
+		//}
 
-		public Font GetFont(string key)
-		{
-			if (fonts.TryGetValue(key, out Font font))
-			{
-				return font;
-			} else
-			{
-				throw new Exception($"{key} does not exist");
-			}
-		}
+		//public Font GetFont(string key)
+		//{
+		//	if (fonts.TryGetValue(key, out Font font))
+		//	{
+		//		return font;
+		//	} else
+		//	{
+		//		throw new Exception($"{key} does not exist");
+		//	}
+		//}
 
 		private Rectangle CharSource(int index, Vector2 size, int textureWidth)
 		{
@@ -50,22 +50,27 @@ namespace Sunnyland.GameFramework
 			return new Rectangle(point.X * (int)size.X, point.Y * (int)size.Y, (int)size.X, (int)size.Y);
 		}
 
-		public void Draw(SpriteBatch spriteBatch)
+		//public void Draw(SpriteBatch spriteBatch)
+		//{
+		//	for (int i = 0;  i < fonts.Count; i++)
+		//	{
+		//		var font = fonts.Values.ElementAt(i);
+		//		DrawFont(spriteBatch, font);
+		//	}
+		//}
+
+		public void DrawFont(SpriteBatch spriteBatch, Font font)
 		{
-			for (int i = 0;  i < fonts.Count; i++)
+			for (int j = 0; j < font.Text.Length; j++)
 			{
-				var font = fonts.Values.ElementAt(i);
-				for (int j = 0; j < font.Text.Length; j++)
-				{
-					Vector2 position = font.Position + new Vector2(font.Size.X * j, 0) * font.Scale;
+				Vector2 position = font.Position + new Vector2(font.Size.X * j, 0) * font.Scale;
 
-					int asciiToBitmapIndex = font.Text[j] - 32; // Convert ASCII to bitmap index (assuming the font texture starts with space character)
+				int asciiToBitmapIndex = font.Text[j] - 32; // Convert ASCII to bitmap index (assuming the font texture starts with space character)
 
-					int textureWidth = textureCache.GetData(font.TextureName).Width / (int)font.Size.X;
+				int textureWidth = textureCache.GetData(font.TextureName).Width / (int)font.Size.X;
 
-					spriteBatch.Draw(textureCache.GetData(font.TextureName), position, CharSource(asciiToBitmapIndex, font.Size, textureWidth), font.Color, 0f, Vector2.Zero, font.Scale, SpriteEffects.None, 0.5f);
+				spriteBatch.Draw(textureCache.GetData(font.TextureName), position, CharSource(asciiToBitmapIndex, font.Size, textureWidth), font.Color, 0f, Vector2.Zero, font.Scale, SpriteEffects.None, 0.5f);
 
-				}
 			}
 		}
 
