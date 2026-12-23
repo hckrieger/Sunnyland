@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Sunnyland.GameStates
 {
-	public class PlayingState : GameState
+	public class PlayingScreen : GameState
 	{
 	}
 }
