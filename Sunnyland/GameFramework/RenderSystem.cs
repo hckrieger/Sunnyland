@@ -30,11 +30,11 @@ namespace Sunnyland.GameFramework
 		}
 
 
-		public RenderSystem(int capacity, Game game)
+		public RenderSystem(int capacity, AssetCache<Texture2D> textureCache, Game game)
 		{
 			this.capacity = capacity;
+			this.textureCache = textureCache;
 			renderableData = new RenderableData(capacity);
-			textureCache = game.Services.GetService<AssetCache<Texture2D>>();
 
 		}
 

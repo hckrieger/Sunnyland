@@ -29,7 +29,7 @@ namespace Sunnyland.GameFramework
 		}
 	}
 
-	public class IScreenManager
+	public class GameScreenManager
 	{
 		private Dictionary<string, IGameScreen> gameScreens = new Dictionary<string, IGameScreen>();
 		public IGameScreen currentScreen;

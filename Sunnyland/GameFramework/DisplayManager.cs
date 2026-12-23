@@ -1,11 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Reflection.Metadata.Ecma335;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Sunnyland.GameFramework
 {
@@ -13,6 +7,7 @@ namespace Sunnyland.GameFramework
 	public class DisplayManager
 	{
 		private GraphicsDeviceManager graphics;
+		public RenderTarget2D RenderTarget { get; set; }
 		public Point InternalResolution { get; set; }
 
 		private Point windowSize;
@@ -81,6 +76,19 @@ namespace Sunnyland.GameFramework
 
 			Viewport = new Rectangle(x, y, width, height);
 
+		}
+
+		public void SetWindowSize(int width, int height, int scale = 1)
+		{
+
+
+			InternalResolution = new Point(width, height);
+			WindowSize = new Point(width * scale, height * scale);
+
+			if (RenderTarget != null)
+				RenderTarget.Dispose();
+
+			RenderTarget = new RenderTarget2D(graphics.GraphicsDevice, InternalResolution.X, InternalResolution.Y);
 		}
 
 		public Vector2 ScreenToViewport(Vector2 position)

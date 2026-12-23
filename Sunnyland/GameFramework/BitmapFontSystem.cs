@@ -15,9 +15,9 @@ namespace Sunnyland.GameFramework
 		public  AssetCache<Texture2D> textureCache;
 		private Dictionary<string, Font> fonts = new Dictionary<string, Font>();
 
-		public BitmapFontSystem(ContentManager content, Game game)
+		public BitmapFontSystem(ContentManager content, AssetCache<Texture2D> textureCache, Game game)
 		{
-			textureCache = game.Services.GetService<AssetCache<Texture2D>>();
+			this.textureCache = textureCache;
 		}
 
 		public void AddFont(string key, Font font)

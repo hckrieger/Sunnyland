@@ -44,17 +44,22 @@ namespace Sunnyland
 
 
 		private int id;
+		public int Id
+		{
+			get => id;
+			set { id = value; }
+		}
+
 		private TileMap tilemap;
 		private TilemapManager tilemapManager;
 		private CollisionSystem collisionSystem;
 
-		public PlayerController(int id, Game game)
+		public PlayerController(Game game)
 		{
-			this.id = id;
 			data = game.Services.GetService<RenderSystem>().Data;
-			tilemapManager = game.Services.GetService<TilemapManager>();
 			collisionSystem = game.Services.GetService<CollisionSystem>();
 			camera = game.Services.GetService<CameraSystem>();
+			tilemapManager = game.Services.GetService<TilemapManager>();
 			tilemap = tilemapManager.TileMap;
 			
 		}
