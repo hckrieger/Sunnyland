@@ -112,10 +112,19 @@ namespace Sunnyland.GameFramework
 
 		public void Draw(SpriteBatch spriteBatch)
 		{
-		
+
+			GetInTilemap((layer, i) =>
+			{
+				spriteBatch.Draw(GetTexture(layer.Data[i]), TilePosition(i, layer.Data[i]), GetSourceRectangle(layer.Data[i]), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, .5f);
+			});
+			
+		}
+
+		public void GetInTilemap(Action<TileLayer, int> tilemapAction)
+		{
 			foreach (var layer in TileMap.Layers)
 			{
-				if (layer == null || layer.Type != "tilelayer" || !layer.Visible) 
+				if (layer == null || layer.Type != "tilelayer" || !layer.Visible)
 					continue;
 
 
@@ -124,13 +133,11 @@ namespace Sunnyland.GameFramework
 					if (layer.Data[i] == 0)
 						continue;
 
+					tilemapAction.Invoke(layer, i);
 					
-					spriteBatch.Draw(GetTexture(layer.Data[i]), TilePosition(i, layer.Data[i]), GetSourceRectangle(layer.Data[i]), Color.White, 0f, Vector2.Zero, 1f, SpriteEffects.None, .5f);	
 				}
-				
+
 			}
-			
-			
 		}
 	}
 

@@ -66,7 +66,7 @@ namespace Sunnyland
 
 
 
-		public void Update(GameTime gameTime, InputManager input, AnimationSystem anim, Rectangle winRectangleTrigger)
+		public void Update(GameTime gameTime, InputManager input, AnimationSystem anim, Rectangle winRectangleTrigger, Action resetGameObjects)
 		{
 
 			if (Game1.CurrentGameState != Game1.GameState.IsPlaying)
@@ -186,6 +186,14 @@ namespace Sunnyland
 			camera.LookAhead = lerpedPosition.RoundVector2(3);
 
 
+
+			collisionSystem.CollidesWithTile("Player", "Spikes", i =>
+			{
+				if (isGrounded)
+				{
+					resetGameObjects();
+				}
+			});
 
 		}
 

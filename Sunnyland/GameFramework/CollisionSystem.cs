@@ -23,13 +23,13 @@ namespace Sunnyland.GameFramework
 		private RenderSystem renderSystem;
 
 		public event EventHandler<CollisionEventArgs> HandleCollision;
+		private TilemapManager tilemapManager;
 
 
-
-		public CollisionSystem(RenderSystem renderSystem)
+		public CollisionSystem(RenderSystem renderSystem, TilemapManager tilemapManager)
 		{
 			this.renderSystem = renderSystem;
-
+			this.tilemapManager = tilemapManager;
 		}
 
 
@@ -84,7 +84,29 @@ namespace Sunnyland.GameFramework
 			return bbox;
 		}
 
+		public void CollidesWithTile(string boxName, string layerName, Action<int> execution)
+		{
+			tilemapManager.GetInTilemap((layer, i) =>
+			{
 
+				if (layerName != layer.Name)
+					return;
+				Point tileCoordinate = Utils.IntToPoint(i, tilemapManager.TileMap.Width);
+				Rectangle bboxTile = new Rectangle(tileCoordinate.X * 16, tileCoordinate.Y * 16, 16, 16);
+
+				var collision = collisions.FirstOrDefault(c => c.Key == boxName);
+				if (collision == null)
+					return;
+
+				Rectangle bbox1 = GetBoundingBox(collision.Id);
+
+				if (bbox1.Intersects(bboxTile))
+				{
+					execution?.Invoke(i);
+				}
+			});
+			
+		}
 
 
 		public void CheckOneToManyCollision(string boxName, string multipleBoxes, Action<CollisionEventArgs> execution)

@@ -5,6 +5,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Sunnyland.GameFramework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using static Sunnyland.Game1;
 using static Sunnyland.GameFramework.InputManager;
 
@@ -57,7 +58,7 @@ namespace Sunnyland.GameStates
 			animationSystem = new AnimationSystem(game);
 			inputManager = game.Services.GetService<InputManager>();
 			tilemapManager = new TilemapManager("Data/tilemaps/level.json", Content);
-			collisionSystem = new CollisionSystem(renderSystem);
+			collisionSystem = new CollisionSystem(renderSystem, tilemapManager);
 			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds, new Vector2(0, 8));
 
 			game.Services.AddService(tilemapManager);
@@ -88,7 +89,7 @@ namespace Sunnyland.GameStates
 		public void Update(GameTime gameTime)
 		{
 
-			playerController.Update(gameTime, inputManager, animationSystem, winRectangleTrigger);
+			playerController.Update(gameTime, inputManager, animationSystem, winRectangleTrigger, ResetGameObjectsFromTilemap);
 
 
 
@@ -115,6 +116,8 @@ namespace Sunnyland.GameStates
 				renderSystem.Data.IsActive[args.ManyId] = false;
 				Score += 50;
 			});
+
+
 		}
 
 		public void Draw(SpriteBatch spriteBatch)
@@ -143,7 +146,7 @@ namespace Sunnyland.GameStates
 			gameObjects.Clear();
 			renderSystem.Index = 0;
 			Score = 0;
-			cameraSystem.Location = Vector2.Zero;
+			
 			foreach (var layer in tilemapManager.TileMap.Layers)
 			{
 				if (layer.Type != "objectgroup" || !layer.Visible)
@@ -215,7 +218,7 @@ namespace Sunnyland.GameStates
 							animationSystem.InitializeAnimation("playerDoubleJump", doubleJumpAnimation);
 							Animation winAnimation = new Animation(obj.Name, cellSize, 1f, [66], id);
 							animationSystem.InitializeAnimation("playerWin", winAnimation);
-
+							cameraSystem.Location = instanceData.Position;
 							break;
 						case "Gem":
 							Animation gemAnimation = new Animation(obj.Name, cellSize, .18f, [0, 1, 2, 3], id, true);
