@@ -18,6 +18,13 @@ namespace Sunnyland.GameFramework
 		private MouseState currentMouseState, previousMouseState;
 		DisplayManager displayManager;
 
+		private bool IsGamepadConnected
+		{
+			get => GamePad.GetCapabilities(0).IsConnected;
+		}
+
+
+
 		public enum BindingType
 		{
 			None,
@@ -48,9 +55,9 @@ namespace Sunnyland.GameFramework
 
 		private BindingType bindingType;
 
-		private Dictionary<BindingType, Dictionary<InputAction, Func<bool>>>? inputBindings { get; set; }
+		private Dictionary<BindingType, Dictionary<InputAction, Func<bool>>> inputBindings { get; set; }
 
-		public Dictionary<InputAction, Func<bool>>? Binding { get; set; }
+		public Dictionary<InputAction, Func<bool>> Binding { get; set; }
 
 		public InputManager(DisplayManager displayManager, BindingType bindingType = BindingType.None)
 		{
@@ -61,18 +68,18 @@ namespace Sunnyland.GameFramework
 
 			Dictionary<InputAction, Func<bool>> platformerBinding = new Dictionary<InputAction, Func<bool>>
 			{
-				{ InputAction.MoveLeft,  () => IsKeyDown(Keys.A) || IsKeyDown(Keys.Left) || IsButtonDown(Buttons.DPadLeft) },
-				{ InputAction.MoveRight, () => IsKeyDown(Keys.D) || IsKeyDown(Keys.Right) || IsButtonDown(Buttons.DPadRight) },
-				{ InputAction.LookUp,    () => IsKeyDown(Keys.W) || IsKeyDown(Keys.Up) || IsButtonDown(Buttons.DPadUp) },
-				{ InputAction.Crouch,    () => IsKeyDown(Keys.S) || IsKeyDown(Keys.Down) || IsButtonDown(Buttons.DPadDown) },
+				{ InputAction.MoveLeft,  () => (!IsGamepadConnected && IsKeyDown(Keys.Left)) || IsButtonDown(Buttons.DPadLeft) },
+				{ InputAction.MoveRight, () => (!IsGamepadConnected && IsKeyDown(Keys.Right)) || IsButtonDown(Buttons.DPadRight) },
+				{ InputAction.LookUp,    () => (!IsGamepadConnected && IsKeyDown(Keys.Up)) || IsButtonDown(Buttons.DPadUp) },
+				{ InputAction.Crouch,    () => (!IsGamepadConnected && IsKeyDown(Keys.Down)) || IsButtonDown(Buttons.DPadDown) },
 
-				{ InputAction.Jump,      () => IsKeyPressed(Keys.Space) || IsButtonPressed(Buttons.A) },
-				{ InputAction.JumpRelease,      () => IsKeyReleased(Keys.Space) || IsButtonReleased(Buttons.A) },
-				{ InputAction.Attack,    () => IsKeyPressed(Keys.U) || IsButtonPressed(Buttons.X) },
-				{ InputAction.Dash,      () => IsKeyPressed(Keys.O) || IsButtonPressed(Buttons.B) },
-				{ InputAction.Interact,  () => IsKeyPressed(Keys.E) || IsButtonPressed(Buttons.Y) },
+				{ InputAction.Jump,      () => (!IsGamepadConnected && IsKeyPressed(Keys.Space)) || IsButtonPressed(Buttons.A) },
+				{ InputAction.JumpRelease, () => (!IsGamepadConnected && IsKeyReleased(Keys.Space)) || IsButtonReleased(Buttons.A) },
+				{ InputAction.Attack,    () => (!IsGamepadConnected && IsKeyPressed(Keys.U)) || IsButtonPressed(Buttons.X) },
+				{ InputAction.Dash,      () => (!IsGamepadConnected && IsKeyPressed(Keys.O)) || IsButtonPressed(Buttons.B) },
+				{ InputAction.Interact,  () => (!IsGamepadConnected && IsKeyPressed(Keys.E)) || IsButtonPressed(Buttons.Y) },
 
-				{ InputAction.Pause,     () => IsKeyPressed(Keys.Escape) || IsButtonPressed(Buttons.Start) }
+				{ InputAction.Pause,     () => (!IsGamepadConnected && IsKeyPressed(Keys.Escape)) || IsButtonPressed(Buttons.Start) }
 			};
 
 			Dictionary<InputAction, Func<bool>> topDownAdventureBinding = new Dictionary<InputAction, Func<bool>>
@@ -95,8 +102,8 @@ namespace Sunnyland.GameFramework
 			};
 
 			inputBindings.Add(BindingType.None, default);
-			inputBindings?.Add(BindingType.Platformer, platformerBinding);
-			inputBindings?.Add(BindingType.TopDownAdventure, topDownAdventureBinding);
+			inputBindings.Add(BindingType.Platformer, platformerBinding);
+			inputBindings.Add(BindingType.TopDownAdventure, topDownAdventureBinding);
 
 			Binding = inputBindings?[bindingType];
 		}
@@ -109,6 +116,7 @@ namespace Sunnyland.GameFramework
 			currentGamePadState = GamePad.GetState(0);
 			previousMouseState = currentMouseState;
 			currentMouseState = Mouse.GetState();
+
 
 
 		}
