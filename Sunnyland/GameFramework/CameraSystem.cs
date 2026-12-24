@@ -31,7 +31,7 @@ namespace Sunnyland.GameFramework
 		{
 			get
 			{
-				return ClampedWorldPosition(location).RoundVector2();
+				return ClampedWorldPosition(location);
 			}
 			set
 			{

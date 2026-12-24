@@ -58,7 +58,7 @@ namespace Sunnyland.GameStates
 			inputManager = game.Services.GetService<InputManager>();
 			tilemapManager = new TilemapManager("Data/tilemaps/level.json", Content);
 			collisionSystem = new CollisionSystem(renderSystem);
-			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds, new Vector2(0, 20));
+			cameraSystem = new CameraSystem(new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y), tilemapManager.TileMap.WorldBounds, new Vector2(0, 8));
 
 			game.Services.AddService(tilemapManager);
 			game.Services.AddService(collisionSystem);
@@ -125,7 +125,6 @@ namespace Sunnyland.GameStates
 			spriteBatch.End();
 
 			//Gameplayer layer 
-
 			spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraSystem.TransformMatrix);
 			tilemapManager.Draw(spriteBatch);
 			renderSystem.Draw(spriteBatch, Content);
@@ -213,10 +212,7 @@ namespace Sunnyland.GameStates
 								EndOfAnimationAction = () => playerController.EndOfDoubleJump()
 							};
 
-
-
 							animationSystem.InitializeAnimation("playerDoubleJump", doubleJumpAnimation);
-
 							Animation winAnimation = new Animation(obj.Name, cellSize, 1f, [66], id);
 							animationSystem.InitializeAnimation("playerWin", winAnimation);
 
