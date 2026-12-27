@@ -159,50 +159,8 @@ namespace Sunnyland.GameStates
 
 
 				}
-			}
-
-			foreach (KeyValuePair<string, List<TileObject>> kvp in gameObjects)
-			{
-				foreach (var obj in kvp.Value)
-				{
-
-					string texturePath = Utils.GetValue<string>(obj.Properties, "texture path");
-					int xOrigin = Utils.GetValue<int>(obj.Properties, "x origin");
-					int yOrigin = Utils.GetValue<int>(obj.Properties, "y origin");
-					int sourceIndex = Utils.GetValue<int>(obj.Properties, "source index");
-					int cellWidth = Utils.GetValue<int>(obj.Properties, "cell width");
-					int cellHeight = Utils.GetValue<int>(obj.Properties, "cell height");
-
-					Point cellSize = new Point(cellWidth, cellHeight);
-					RenderableDataInstance instanceData = default;
-
-					if (texturePath != null)
-					{
-
-						textureCache.Add(obj.Name, texturePath);
-						instanceData = new RenderableDataInstance
-						{
-							Position = new Vector2(obj.X, obj.Y),
-							TextureName = obj.Name,
-							Origin = new Vector2(xOrigin, yOrigin),
-							SourceRectangle = Utils.GetRectangleSource(sourceIndex, textureCache.GetData(obj.Name).Bounds.Width, cellSize)
-						};
-
-					}
-
-
-					var id = (instanceData.TextureName != null) ? renderSystem.AddRenderableObjectData(instanceData) : -1;
-					switch (obj.Name)
-					{
-						case "Player":
-
-
-							Rectangle BoundingBox = new Rectangle(11, 13, 12, 20);
-							collisionSystem.InitializeCollision("Player", id, BoundingBox);
-							playerController.Id = id;
-							Animation idleAnimation = new Animation(obj.Name, cellSize, .21f, [0, 1, 2, 3], id, true);
-							animationSystem.InitializeAnimation("playerIdle", idleAnimation);
-							Animation runAnimation = new Animation(obj.Name, cellSize, .08f, [6, 7, 8, 9, 10, 11], id, true);
+			}),
+							TextureName = obj.Name,j.Name, cellSize, .08f, [6, 7, 8, 9, 10, 11], id, true);
 							animationSystem.InitializeAnimation("playerRun", runAnimation);
 							animationSystem.Play("playerIdle");
 							Animation jumpAnimation = new Animation(obj.Name, cellSize, 1f, [30], id, true);
