@@ -98,8 +98,8 @@ namespace Sunnyland.GameFramework
 
 				bboxTile.X += boxResize.X;
 				bboxTile.Y += boxResize.Y;
-				bboxTile.Width += boxResize.Width;
-				bboxTile.Height += boxResize.Height;
+				bboxTile.Width = boxResize.Width;
+				bboxTile.Height = boxResize.Height;
 
 				var collision = collisions.FirstOrDefault(c => c.Key == boxName);
 				if (collision == null)

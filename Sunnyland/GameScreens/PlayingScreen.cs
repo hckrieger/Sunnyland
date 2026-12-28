@@ -122,7 +122,7 @@ namespace Sunnyland.GameStates
 
 				ResetGameObjectsFromTilemap();
 
-			}, new Rectangle(0, 14, 0, -14));
+			}, new Rectangle(0, 14, 16, 2));
 
 		}
 
