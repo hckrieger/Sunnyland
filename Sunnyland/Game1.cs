@@ -52,7 +52,7 @@ namespace Sunnyland
 			// TODO: Add your initialization logic here
 			displayManager = new DisplayManager(_graphics)
 			{
-				IsFullScreen = true
+				IsFullScreen = false
 			};
 
 			displayManager.SetWindowSize(288, 180, 4);
