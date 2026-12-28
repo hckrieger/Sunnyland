@@ -22,7 +22,6 @@ namespace Sunnyland.GameFramework
 		private List<Collision> collisions = new List<Collision>();
 		private RenderSystem renderSystem;
 
-		public event EventHandler<CollisionEventArgs> HandleCollision;
 		private TilemapManager tilemapManager;
 
 

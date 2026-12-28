@@ -29,14 +29,9 @@ namespace Sunnyland
 		public const string PLAYING_SCREEN = "PlayingScreen";
 		public const string START_SCREEN = "StartScreen";
 
-		public enum GameState
-		{
-			IsPlaying,
-			Win,
 
-		}
 
-		public static GameState CurrentGameState { get; set; }
+		
 
 
 		public Game1()
@@ -56,7 +51,7 @@ namespace Sunnyland
 			};
 
 			displayManager.SetWindowSize(288, 180, 4);
-			CurrentGameState = GameState.IsPlaying;
+			
 			textureCache = new AssetCache<Texture2D>(Content.Load<Texture2D>);
 			renderSystem = new RenderSystem(36, textureCache, this);
 			inputManager = new InputManager(displayManager, BindingType.Platformer);

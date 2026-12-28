@@ -32,6 +32,15 @@ namespace Sunnyland.GameStates
 		private Texture2D backgroundTexture;
 		private Rectangle winRectangleTrigger;
 
+		public enum GameState
+		{
+			IsPlaying,
+			Win,
+			Death
+
+		}
+		public static GameState CurrentGameState { get; set; }
+
 		Font scoreFont;
 
 		private int score = 0;
@@ -72,9 +81,9 @@ namespace Sunnyland.GameStates
 
 		public void Initialize()
 		{
-			
 
-			
+			CurrentGameState = GameState.IsPlaying;
+
 			scoreFont = new Font("fontBasic", "Score:0", new Vector2(10, 10), Color.Black);
 
 			
@@ -119,12 +128,16 @@ namespace Sunnyland.GameStates
 
 			collisionSystem.CollidesWithTile("Player", "Spikes", () =>
 			{
-
-				ResetGameObjectsFromTilemap();
+				CurrentGameState = GameState.Death;
+				animationSystem.Play("playerDeath");
+				//ResetGameObjectsFromTilemap();
 
 			}, new Rectangle(0, 14, 16, 2));
 
+
 		}
+
+
 
 		public void Draw(SpriteBatch spriteBatch)
 		{
@@ -224,6 +237,8 @@ namespace Sunnyland.GameStates
 							animationSystem.InitializeAnimation("playerDoubleJump", doubleJumpAnimation);
 							Animation winAnimation = new Animation(obj.Name, cellSize, 1f, [66], id);
 							animationSystem.InitializeAnimation("playerWin", winAnimation);
+							Animation deathAnimation = new Animation(obj.Name, cellSize, .75f, [24, 25], id, false);
+							animationSystem.InitializeAnimation("playerDeath", deathAnimation);
 							cameraSystem.Location = instanceData.Position;
 							break;
 						case "Gem":

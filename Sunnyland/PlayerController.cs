@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Sunnyland.GameFramework;
+using Sunnyland.GameStates;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -68,8 +69,7 @@ namespace Sunnyland
 
 		public void Update(GameTime gameTime, InputManager input, AnimationSystem anim, Rectangle winRectangleTrigger, Action resetGameObjects)
 		{
-
-			if (Game1.CurrentGameState != Game1.GameState.IsPlaying)
+			if (PlayingScreen.CurrentGameState != PlayingScreen.GameState.IsPlaying)
 				return;
 
 			Vector2 previousPosition = data.Position[id];
@@ -150,7 +150,7 @@ namespace Sunnyland
 			if (BoundingBoxForCollision.Intersects(winRectangleTrigger) && isGrounded)
 			{
 				anim.Play("playerWin");
-				Game1.CurrentGameState = Game1.GameState.Win;
+				PlayingScreen.CurrentGameState = PlayingScreen.GameState.Win;
 			}
 
 
