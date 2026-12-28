@@ -187,13 +187,7 @@ namespace Sunnyland
 
 
 
-			collisionSystem.CollidesWithTile("Player", "Spikes", i =>
-			{
-				if (isGrounded)
-				{
-					resetGameObjects();
-				}
-			});
+
 
 		}
 

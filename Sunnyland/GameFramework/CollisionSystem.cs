@@ -84,15 +84,22 @@ namespace Sunnyland.GameFramework
 			return bbox;
 		}
 
-		public void CollidesWithTile(string boxName, string layerName, Action<int> execution)
+		public void CollidesWithTile(string boxName, string layerName, Action execution, Rectangle boxResize = default)
 		{
+			var tilemap = tilemapManager.TileMap;
 			tilemapManager.GetInTilemap((layer, i) =>
 			{
 
 				if (layerName != layer.Name)
 					return;
 				Point tileCoordinate = Utils.IntToPoint(i, tilemapManager.TileMap.Width);
-				Rectangle bboxTile = new Rectangle(tileCoordinate.X * 16, tileCoordinate.Y * 16, 16, 16);
+
+				Rectangle bboxTile = new Rectangle(tileCoordinate.X * tilemap.TileWidth, tileCoordinate.Y * tilemap.TileHeight, tilemap.TileWidth, tilemap.TileHeight);
+
+				bboxTile.X += boxResize.X;
+				bboxTile.Y += boxResize.Y;
+				bboxTile.Width += boxResize.Width;
+				bboxTile.Height += boxResize.Height;
 
 				var collision = collisions.FirstOrDefault(c => c.Key == boxName);
 				if (collision == null)
@@ -102,7 +109,7 @@ namespace Sunnyland.GameFramework
 
 				if (bbox1.Intersects(bboxTile))
 				{
-					execution?.Invoke(i);
+					execution?.Invoke();
 				}
 			});
 			

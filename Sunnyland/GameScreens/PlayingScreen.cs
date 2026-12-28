@@ -117,6 +117,12 @@ namespace Sunnyland.GameStates
 				Score += 50;
 			});
 
+			collisionSystem.CollidesWithTile("Player", "Spikes", () =>
+			{
+
+				ResetGameObjectsFromTilemap();
+
+			}, new Rectangle(0, 12, 0, -12));
 
 		}
 
