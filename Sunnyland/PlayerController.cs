@@ -24,7 +24,7 @@ namespace Sunnyland
 
 		private Vector2 velocity;
 		private float walkingSpeed = 65f;
-		private float jumpSpeed = 225f;
+		private float jumpSpeed = 200f;
 
 		private bool isGrounded;
 		private bool IsFalling => velocity.Y > 0;
@@ -161,6 +161,9 @@ namespace Sunnyland
 
 			ApplyGravity();
 
+			if (velocity.Y > maxFallSpeed)
+				velocity.Y = maxFallSpeed;
+
 
 			data.Position[id] += dt * velocity;
 
@@ -194,8 +197,7 @@ namespace Sunnyland
 		private void ApplyGravity()
 		{
 			velocity.Y += gravity;
-			if (velocity.Y > maxFallSpeed)
-				velocity.Y = maxFallSpeed;
+
 		}
 
 		private void HandleTileCollision(Vector2 previousPosition)
