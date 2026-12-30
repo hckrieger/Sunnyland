@@ -32,6 +32,8 @@ namespace Sunnyland.GameStates
 		private Texture2D backgroundTexture;
 		private Rectangle winRectangleTrigger;
 
+		private event EventHandler deathSequence;
+
 		public enum GameState
 		{
 			IsPlaying,
@@ -76,7 +78,7 @@ namespace Sunnyland.GameStates
 
 
 			playerController = new PlayerController(game);
-			
+			//deathSequence += playerController.UpwardDeathVelocity(200);
 		}
 
 		public void Initialize()
@@ -100,7 +102,7 @@ namespace Sunnyland.GameStates
 
 			playerController.Update(gameTime, inputManager, animationSystem, winRectangleTrigger, ResetGameObjectsFromTilemap);
 
-
+			float dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
 			animationSystem.Update(gameTime);
 
@@ -128,8 +130,10 @@ namespace Sunnyland.GameStates
 
 			collisionSystem.CollidesWithTile("Player", "Spikes", () =>
 			{
+				if (CurrentGameState != GameState.Death)
+					animationSystem.Play("playerDeath");
 				CurrentGameState = GameState.Death;
-				animationSystem.Play("playerDeath");
+			//	playerController.UpwardDeathVelocity(1000, dt);
 				//ResetGameObjectsFromTilemap();
 
 			}, new Rectangle(0, 14, 16, 2));
