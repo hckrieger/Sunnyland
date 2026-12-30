@@ -32,7 +32,7 @@ namespace Sunnyland.GameStates
 		private Texture2D backgroundTexture;
 		private Rectangle winRectangleTrigger;
 
-		private event EventHandler deathSequence;
+		private event Action deathSequence;
 
 		public enum GameState
 		{
@@ -78,7 +78,7 @@ namespace Sunnyland.GameStates
 
 
 			playerController = new PlayerController(game);
-			//deathSequence += playerController.UpwardDeathVelocity(200);
+			deathSequence += () => playerController.UpwardDeathVelocity(300);
 		}
 
 		public void Initialize()
@@ -132,13 +132,21 @@ namespace Sunnyland.GameStates
 			{
 				if (CurrentGameState != GameState.Death)
 					animationSystem.Play("playerDeath");
+				else
+					return;
+
 				CurrentGameState = GameState.Death;
-			//	playerController.UpwardDeathVelocity(1000, dt);
+				//	playerController.UpwardDeathVelocity(1000, dt);
 				//ResetGameObjectsFromTilemap();
+				deathSequence.Invoke();
 
 			}, new Rectangle(0, 14, 16, 2));
 
-
+			if (renderSystem.Data.Position[playerController.Id].Y > cameraSystem.VisibleArea.Bottom + 100)
+			{
+				CurrentGameState = GameState.IsPlaying;
+				ResetGameObjectsFromTilemap();
+			}
 		}
 
 
@@ -241,7 +249,7 @@ namespace Sunnyland.GameStates
 							animationSystem.InitializeAnimation("playerDoubleJump", doubleJumpAnimation);
 							Animation winAnimation = new Animation(obj.Name, cellSize, 1f, [66], id);
 							animationSystem.InitializeAnimation("playerWin", winAnimation);
-							Animation deathAnimation = new Animation(obj.Name, cellSize, .75f, [24, 25], id, false);
+							Animation deathAnimation = new Animation(obj.Name, cellSize, .5f, [24, 25], id, false);
 							animationSystem.InitializeAnimation("playerDeath", deathAnimation);
 							cameraSystem.Location = instanceData.Position;
 							break;

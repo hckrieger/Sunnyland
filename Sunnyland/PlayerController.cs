@@ -69,10 +69,19 @@ namespace Sunnyland
 
 		public void Update(GameTime gameTime, InputManager input, AnimationSystem anim, Rectangle winRectangleTrigger, Action resetGameObjects)
 		{
+			var dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
+
+			ApplyGravity();
+
+			if (velocity.Y > maxFallSpeed)
+				velocity.Y = maxFallSpeed;
+			Vector2 previousPosition = data.Position[id];
+
+			data.Position[id] += dt * velocity;
 			if (PlayingScreen.CurrentGameState != PlayingScreen.GameState.IsPlaying)
 				return;
 
-			Vector2 previousPosition = data.Position[id];
+			
 			float desiredHorizontalSpeed;
 
 
@@ -157,15 +166,7 @@ namespace Sunnyland
 
 			velocity.X += (desiredHorizontalSpeed - velocity.X);
 
-			var dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-			ApplyGravity();
-
-			if (velocity.Y > maxFallSpeed)
-				velocity.Y = maxFallSpeed;
-
-
-			data.Position[id] += dt * velocity;
 
 			HandleTileCollision(previousPosition);
 
@@ -198,6 +199,11 @@ namespace Sunnyland
 		{
 			velocity.Y += gravity;
 
+		}
+
+		public void UpwardDeathVelocity(float speed)
+		{
+			velocity = new Vector2(0, -speed);
 		}
 
 		private void HandleTileCollision(Vector2 previousPosition)
