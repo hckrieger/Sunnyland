@@ -19,7 +19,7 @@ namespace Sunnyland
 	{
 		private RenderableData data;
 
-		private float gravity = 700f;
+		private float gravity = 11.66666666f;
 		private float maxFallSpeed = 300f;
 
 		private Vector2 velocity;
@@ -159,7 +159,7 @@ namespace Sunnyland
 
 			var dt = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-			ApplyGravity(dt);
+			ApplyGravity();
 
 
 			data.Position[id] += dt * velocity;
@@ -191,9 +191,9 @@ namespace Sunnyland
 
 		}
 
-		private void ApplyGravity(float dt)
+		private void ApplyGravity()
 		{
-			velocity.Y += gravity * dt;
+			velocity.Y += gravity;
 			if (velocity.Y > maxFallSpeed)
 				velocity.Y = maxFallSpeed;
 		}
